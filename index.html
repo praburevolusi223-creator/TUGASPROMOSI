@@ -1,0 +1,597 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lemper Now | Modern Traditional Food</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --lime: #A8D832;
+    --light-lime: #D8F0A2;
+    --dark-green: #25320E;
+    --cream: #FAFBEF;
+    --white: #FFFFFF;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--cream);
+    color: var(--dark-green);
+}
+
+/* NAVBAR */
+header {
+    background: var(--lime);
+    padding: 15px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.logo h2 {
+    font-size: 21px;
+    font-weight: 800;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: var(--dark-green);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+nav a:hover {
+    opacity: .6;
+}
+
+/* HERO */
+.hero {
+    min-height: 600px;
+    padding: 80px 8%;
+    background: var(--lime);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.hero-text {
+    max-width: 550px;
+    animation: fadeUp 1s ease;
+}
+
+.subtitle {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    color: #526E1B;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 6vw, 75px);
+    line-height: 1.05;
+    margin-bottom: 25px;
+    font-weight: 900;
+}
+
+.hero h1 span {
+    color: var(--white);
+}
+
+.hero-text p:not(.subtitle) {
+    line-height: 1.9;
+    margin-bottom: 30px;
+    max-width: 500px;
+}
+
+.hero-image img {
+    width: 420px;
+    max-width: 100%;
+    height: 430px;
+    object-fit: cover;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px #25320E30;
+}
+
+/* BUTTON */
+.button {
+    display: inline-block;
+    padding: 14px 28px;
+    background: var(--dark-green);
+    color: white;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.button:hover {
+    background: #526E1B;
+    transform: translateY(-4px);
+}
+
+/* ABOUT */
+.about {
+    padding: 100px 8%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.about-image img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.about-text h2 {
+    font-size: 38px;
+    margin-bottom: 25px;
+}
+
+.about-text p {
+    color: #647344;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+/* FEATURES */
+.features {
+    padding: 90px 8%;
+    background: var(--dark-green);
+    color: white;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.section-title p:last-child {
+    line-height: 1.8;
+}
+
+.features .subtitle {
+    color: var(--lime);
+}
+
+.feature-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.feature {
+    padding: 35px 25px;
+    text-align: center;
+    border: 1px solid #829C4B;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.feature:hover {
+    background: #35491B;
+    transform: translateY(-5px);
+}
+
+.feature h3 {
+    color: var(--lime);
+    margin-bottom: 15px;
+}
+
+.feature p {
+    color: #E2EBCF;
+    line-height: 1.8;
+}
+
+/* PRODUCTS - 3 FOTO */
+.products {
+    padding: 100px 8%;
+    background: var(--cream);
+}
+
+.products .subtitle {
+    color: #729D20;
+}
+
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #25320E12;
+    transition: .3s;
+    padding-bottom: 20px;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px #25320E25;
+}
+
+.product-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+}
+
+.product-card h3 {
+    font-size: 18px;
+    padding: 18px 15px 8px;
+}
+
+.product-card p {
+    color: #718052;
+    font-size: 14px;
+    line-height: 1.7;
+    padding: 0 15px;
+}
+
+/* CONTACT */
+.contact {
+    padding: 100px 8%;
+    background: var(--lime);
+    text-align: center;
+}
+
+.contact h2 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.contact p:not(.subtitle) {
+    max-width: 600px;
+    margin: 0 auto 30px;
+    line-height: 1.9;
+}
+
+/* FOOTER */
+footer {
+    padding: 30px;
+    text-align: center;
+    background: var(--dark-green);
+    color: white;
+    line-height: 2;
+    font-size: 13px;
+}
+
+footer h3 {
+    color: var(--lime);
+    font-size: 22px;
+}
+
+/* ANIMATION */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 850px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-image img {
+        width: 100%;
+        height: 350px;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-container {
+        grid-template-columns: 1fr;
+    }
+
+    .product-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+
+    .logo h2 {
+        font-size: 17px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .product-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .about-text h2 {
+        font-size: 30px;
+    }
+
+    .section-title h2 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+
+    <div class="logo">
+        <img src="Untitled-1.png" alt="Logo Lemper Now">
+        <h2>LEMPER NOW</h2>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#produk">Products</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+    <div class="hero-text">
+
+        <p class="subtitle">MODERN TRADITIONAL FOOD</p>
+
+        <h1>
+            Traditional Taste,
+            <span>Modern Style.</span>
+        </h1>
+
+        <p>
+            Kenalkan Lemper Now, perpaduan makanan
+            tradisional Indonesia dengan sentuhan
+            kemasan modern yang praktis dan menarik.
+
+            Nikmati kelezatan lemper dalam setiap gigitan!
+        </p>
+
+        <a href="#produk" class="button">
+            Explore Our Products
+        </a>
+
+    </div>
+
+    <div class="hero-image">
+        <img src="Untitled-1.png" alt="Lemper Now">
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+
+    <div class="about-image">
+        <img src="Whole and halved Lemper Ayam, an Indonesian savoury snack made of glutinous rice filled with seasoned shredded chicken.jpg" alt="Produk Lemper">
+    </div>
+
+    <div class="about-text">
+
+        <p class="subtitle">OUR STORY</p>
+
+        <h2>A Traditional Taste for Everyone</h2>
+
+        <p>
+            Lemper Now merupakan produk makanan
+            tradisional Indonesia yang menghadirkan
+            cita rasa lemper dalam konsep yang lebih
+            modern dan praktis.
+        </p>
+
+        <p>
+            Terbuat dari ketan dengan isian yang
+            lezat, lemper menjadi pilihan camilan
+            yang cocok dinikmati kapan saja.
+        </p>
+
+        <p>
+            Dengan desain kemasan modern dan warna
+            lime green yang segar, Lemper Now
+            menghadirkan pengalaman baru dalam
+            menikmati makanan tradisional.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+
+    <div class="section-title">
+
+        <p class="subtitle">WHY CHOOSE LEMPER NOW?</p>
+
+        <h2>Why You'll Love It</h2>
+
+    </div>
+
+    <div class="feature-container">
+
+        <div class="feature">
+            <h3>🌾 Traditional Taste</h3>
+            <p>
+                Menghadirkan cita rasa makanan
+                tradisional Indonesia yang khas.
+            </p>
+        </div>
+
+        <div class="feature">
+            <h3>💚 Modern Packaging</h3>
+            <p>
+                Dikemas dengan desain modern
+                yang praktis dan menarik.
+            </p>
+        </div>
+
+        <div class="feature">
+            <h3>✨ Perfect Snack</h3>
+            <p>
+                Cocok menjadi teman bersantai
+                dan menemani aktivitas sehari-hari.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PRODUCTS: TEPAT 3 FOTO -->
+<section class="products" id="produk">
+
+    <div class="section-title">
+
+        <p class="subtitle">OUR COLLECTION</p>
+
+        <h2>Discover Lemper Now</h2>
+
+        <p>
+            Take a closer look at our delicious products.
+        </p>
+
+    </div>
+
+    <div class="product-container">
+
+        <div class="product-card">
+            <img src="1.jpg" alt="Lemper Now 1">
+            <h3>Lemper original</h3>
+            <p>
+                Kelezatan lemper dengan tampilan
+                yang menggugah selera.
+            </p>
+        </div>
+
+        <div class="product-card">
+            <img src="2.jpg" alt="Lemper Now 2">
+            <h3>Lemper pedas</h3>
+            <p>
+                Cita rasa tradisional dalam
+                kemasan yang modern.
+            </p>
+        </div>
+
+        <div class="product-card">
+            <img src="3.jpg" alt="Lemper Now 3">
+            <h3>Lemper mix</h3>
+            <p>
+                Sajian camilan yang cocok
+                untuk berbagai kesempatan.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+
+    <p class="subtitle">BREAK YOUR STARVING</p>
+
+    <h2>Hungry? Lemper Now!</h2>
+
+    <p>
+        Saatnya menikmati kelezatan makanan
+        tradisional dengan sentuhan modern.
+        Jangan lewatkan kesempatan mencoba
+        Lemper Now!
+    </p>
+
+    <a href="https://wa.me/62881027996583"
+       class="button">
+        Order Now
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <h3>LEMPER NOW</h3>
+
+    <p>Break Your Starving.</p>
+
+    <p>
+        © 2026 Lemper Now. All Rights Reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>
